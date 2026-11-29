@@ -1,6 +1,6 @@
 ---
-title: "Your Name"
-subtitle: "Research Scholar · Molecular Biophysics Unit, IISc Bengaluru"
+title: "Pratibha Singh"
+subtitle: "Research Scholar · Department of Biotechnology, IIT Hyderabad"
 image: images/profile.png
 about:
   template: trestles
@@ -21,7 +21,7 @@ about:
       href: https://github.com/singhrj1
 ---
 
-I am a research scholar at the Molecular Biophysics Unit, IISc Bengaluru, working on
+I am a research scholar at the Department of Biotechnology, IIT Hyderabad, working on
 [one or two sentences about your research question]. I combine
 [simulations / experiments / both] to understand [the big-picture problem].
 
@@ -36,7 +36,7 @@ On this site you'll find my [publications](publications.qmd), a summary of my
 
 ## Education
 
-**PhD**, Molecular Biophysics Unit, Indian Institute of Science, Bengaluru · 20XX–present
+**PhD**, Department of Biotechnology, Indian Institute of Technology Hyderabad · 20XX–present
 
 **MSc / BTech**, [University] · 20XX–20XX
 

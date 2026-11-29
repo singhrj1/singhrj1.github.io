@@ -17,5 +17,5 @@ Full list also on [Google Scholar](https://scholar.google.com/citations?user=YOU
 
 ## Posters & talks
 
-- **Your Name**, Coauthor A, Supervisor B. *Poster title.* Conference name, City, 2026.
-- **Your Name**. *Talk title.* Departmental seminar, MBU, IISc, 2025.
+- **Pratibha Singh**, Coauthor A, Supervisor B. *Poster title.* Conference name, City, 2026.
+- **Pratibha Singh**. *Talk title.* Departmental seminar, IIT Hyderabad, 2025.

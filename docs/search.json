@@ -46,33 +46,33 @@
     "href": "tutorials.html",
     "title": "Tutorials",
     "section": "",
-    "text": "Plotting RMSD from an MD simulation\n\n\n\nsimulation\n\nmolecular dynamics\n\npython\n\n\n\n\nTurn a trajectory into a clean RMSD plot — and the pattern every simulation tutorial on this site follows.\n\n\n\n\n\n\nNov 29, 2026\n\n\nYour Name\n\n\n\n\n\nNo matching items"
+    "text": "Plotting RMSD from an MD simulation\n\n\n\nsimulation\n\nmolecular dynamics\n\npython\n\n\n\n\nTurn a trajectory into a clean RMSD plot — and the pattern every simulation tutorial on this site follows.\n\n\n\n\n\n\nNov 29, 2026\n\n\nPratibha Singh\n\n\n\n\n\nNo matching items"
   },
   {
     "objectID": "index.html",
     "href": "index.html",
-    "title": "Your Name",
+    "title": "Pratibha Singh",
     "section": "",
-    "text": "I am a research scholar at the Molecular Biophysics Unit, IISc Bengaluru, working on [one or two sentences about your research question]. I combine [simulations / experiments / both] to understand [the big-picture problem].\nOn this site you’ll find my publications, a summary of my research, and tutorials on the methods I use."
+    "text": "I am a research scholar at the Department of Biotechnology, IIT Hyderabad, working on [one or two sentences about your research question]. I combine [simulations / experiments / both] to understand [the big-picture problem].\nOn this site you’ll find my publications, a summary of my research, and tutorials on the methods I use."
   },
   {
     "objectID": "index.html#interests",
     "href": "index.html#interests",
-    "title": "Your Name",
+    "title": "Pratibha Singh",
     "section": "Interests",
     "text": "Interests\n\n[Interest 1]\n[Interest 2]\n[Interest 3]"
   },
   {
     "objectID": "index.html#education",
     "href": "index.html#education",
-    "title": "Your Name",
+    "title": "Pratibha Singh",
     "section": "Education",
-    "text": "Education\nPhD, Molecular Biophysics Unit, Indian Institute of Science, Bengaluru · 20XX–present\nMSc / BTech, [University] · 20XX–20XX"
+    "text": "Education\nPhD, Department of Biotechnology, Indian Institute of Technology Hyderabad · 20XX–present\nMSc / BTech, [University] · 20XX–20XX"
   },
   {
     "objectID": "index.html#news",
     "href": "index.html#news",
-    "title": "Your Name",
+    "title": "Pratibha Singh",
     "section": "News",
     "text": "News\n\nNov 2026 — Launched this website.\n[Month Year] — [Paper accepted / poster at a conference / new preprint]."
   },
@@ -116,7 +116,7 @@
     "href": "publications.html#posters-talks",
     "title": "Publications",
     "section": "Posters & talks",
-    "text": "Posters & talks\n\nYour Name, Coauthor A, Supervisor B. Poster title. Conference name, City, 2026.\nYour Name. Talk title. Departmental seminar, MBU, IISc, 2025."
+    "text": "Posters & talks\n\nPratibha Singh, Coauthor A, Supervisor B. Poster title. Conference name, City, 2026.\nPratibha Singh. Talk title. Departmental seminar, IIT Hyderabad, 2025."
   },
   {
     "objectID": "cv.html",
@@ -130,7 +130,7 @@
     "href": "cv.html#education",
     "title": "CV",
     "section": "Education",
-    "text": "Education\nPhD, Molecular Biophysics Unit, Indian Institute of Science, Bengaluru · 20XX–present\nSupervisor: [Name]\nMSc / BTech, [University] · 20XX–20XX"
+    "text": "Education\nPhD, Department of Biotechnology, Indian Institute of Technology Hyderabad · 20XX–present\nSupervisor: [Name]\nMSc / BTech, [University] · 20XX–20XX"
   },
   {
     "objectID": "cv.html#research-experience",
