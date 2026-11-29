@@ -1,0 +1,44 @@
+project:
+  type: website
+  output-dir: docs          # GitHub Pages will serve the site from this folder
+  resources:
+    - files/                # PDFs (CV etc.) get copied into the site as-is
+
+website:
+  title: "Pratibha Singh"
+  description: "Research Scholar, Department of Biotechnology, IIT Hyderabad"
+  site-url: "https://singhrj1.github.io"
+  open-graph: true
+  navbar:
+    left:
+      - href: index.qmd
+        text: Home
+      - href: research.qmd
+        text: Research
+      - href: publications.qmd
+        text: Publications
+      - href: tutorials.qmd
+        text: Tutorials
+      - href: cv.qmd
+        text: CV
+    right:
+      - icon: github
+        href: https://github.com/singhrj1
+        aria-label: GitHub
+      - icon: envelope
+        href: mailto:you@iisc.ac.in
+        aria-label: Email
+  page-footer:
+    center: "© 2026 Your Name · Built with [Quarto](https://quarto.org)"
+
+format:
+  html:
+    theme:
+      light: flatly
+      dark: darkly
+    css: styles.css
+    code-copy: true
+    highlight-style: github
+
+execute:
+  freeze: auto              # code re-runs only when you edit that page

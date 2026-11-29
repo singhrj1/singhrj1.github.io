@@ -1,0 +1,43 @@
+---
+title: "Tutorial title"
+description: "One sentence shown on the Tutorials page."
+date: 2026-12-01
+categories: [simulation]
+jupyter: python3
+---
+
+<!-- HOW TO USE: copy this file to tutorials/<short-name>/index.qmd,
+     put any data it needs in tutorials/<short-name>/data/, then edit. -->
+
+::: {.callout-tip}
+## What you'll learn
+- Point 1
+- Point 2
+:::
+
+## Background
+
+Explain the idea in plain words first, then (if needed) the equation.
+
+## Step 1 — Heavy computation (not run on the website)
+
+```{python}
+#| eval: false
+# Code that reads the full trajectory and saves a small results file
+```
+
+## Step 2 — Plot / analyse (runs when the site is built)
+
+```{python}
+#| label: fig-result
+#| fig-cap: "Describe what the figure shows."
+# Code that reads data/... and makes the figure
+```
+
+## Interpreting the result
+
+What does @fig-result tell us?
+
+## Common pitfalls
+
+- …

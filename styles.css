@@ -1,0 +1,15 @@
+/* Small style tweaks — safe to edit or delete */
+
+.navbar-brand {
+  font-weight: 600;
+}
+
+figure figcaption,
+.figure-caption {
+  font-size: 0.9rem;
+}
+
+/* Slightly roomier tutorial listing */
+.quarto-listing-default .quarto-post {
+  padding-bottom: 1.25rem;
+}

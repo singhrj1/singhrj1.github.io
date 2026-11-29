@@ -1,0 +1,104 @@
+---
+title: "Plotting RMSD from an MD simulation"
+description: "Turn a trajectory into a clean RMSD plot — and the pattern every simulation tutorial on this site follows."
+date: 2026-11-29
+categories: [simulation, molecular dynamics, python]
+jupyter: python3
+---
+
+::: {.callout-tip}
+## What you'll learn
+- What RMSD measures and how to read an RMSD plot
+- How to compute RMSD from a trajectory with MDAnalysis
+- How to plot it with a running average
+:::
+
+::: {.callout-note}
+The numbers on this page come from a small **example dataset** (`data/rmsd.csv`).
+Swap in your own file to reproduce the plot for your system.
+:::
+
+## What is RMSD?
+
+RMSD (root-mean-square deviation) tells you how far a structure has moved, on
+average, from a reference structure — usually the first frame of the simulation:
+
+$$
+\mathrm{RMSD}(t) = \sqrt{\frac{1}{N}\sum_{i=1}^{N} \left\lVert \mathbf{r}_i(t) - \mathbf{r}_i^{\text{ref}} \right\rVert^2}
+$$
+
+In words: for each of the $N$ atoms, take the distance between where it is at time
+$t$ and where it was in the reference; square those distances, average them, and take
+the square root. A low, flat RMSD means the structure is stable.
+
+## Step 1 — Compute RMSD (run once, on your workstation)
+
+This step reads the full trajectory, so it is **not** run when the website is built.
+`eval: false` shows the code on the page without executing it.
+
+```{python}
+#| eval: false
+import MDAnalysis as mda
+from MDAnalysis.analysis import rms
+import pandas as pd
+
+u = mda.Universe("complex.pdb", "production.xtc")
+
+# Protein backbone + RNA backbone, fitted to the first frame
+R = rms.RMSD(u, u, select="backbone or nucleicbackbone", ref_frame=0)
+R.run()
+
+# R.results.rmsd has three columns: frame, time (ps), RMSD (Å)
+df = pd.DataFrame(R.results.rmsd, columns=["frame", "time_ps", "rmsd_A"])
+df.to_csv("data/rmsd.csv", index=False)
+```
+
+## Step 2 — Plot it (runs when the site is built)
+
+This step only reads the small CSV, so it runs quickly every time the page is rendered.
+
+```{python}
+#| label: fig-rmsd
+#| fig-cap: "Backbone RMSD over the simulation (example data). The thick line is a 50-frame running mean."
+import pandas as pd
+import matplotlib.pyplot as plt
+
+df = pd.read_csv("data/rmsd.csv")
+df["time_ns"] = df["time_ps"] / 1000
+
+fig, ax = plt.subplots(figsize=(7, 3.5))
+ax.plot(df["time_ns"], df["rmsd_A"], lw=0.8, alpha=0.4, label="per frame")
+ax.plot(df["time_ns"], df["rmsd_A"].rolling(50, center=True).mean(),
+        lw=2, label="running mean")
+ax.set_xlabel("Time (ns)")
+ax.set_ylabel("RMSD (Å)")
+ax.legend(frameon=False)
+ax.spines[["top", "right"]].set_visible(False)
+plt.tight_layout()
+plt.show()
+```
+
+## Step 3 — Read the plot
+
+In @fig-rmsd, RMSD rises over the first ~20 ns as the structure relaxes away from the
+starting model, then levels off. That plateau is the usual sign that the system has
+equilibrated, so analyses are normally done on the plateau region only:
+
+```{python}
+eq = df[df["time_ns"] > 50]
+print(f"Mean RMSD after 50 ns: {eq['rmsd_A'].mean():.2f} ± {eq['rmsd_A'].std():.2f} Å")
+```
+
+::: {.callout-warning}
+## Common pitfalls
+- **Forgot to fit:** without superposition, RMSD includes overall tumbling and keeps rising.
+- **Periodic boundary artefacts:** sudden jumps usually mean molecules crossed the box
+  edge. Re-image the trajectory (e.g., `gmx trjconv -pbc mol -center`) before analysis.
+- **Wrong selection:** flexible tails and loops can dominate RMSD — consider fitting on the
+  stable core only.
+:::
+
+## Next steps
+
+- RMSF per residue — which parts of the structure move most
+- Contact analysis at the protein–RNA interface

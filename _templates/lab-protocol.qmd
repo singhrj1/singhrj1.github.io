@@ -1,0 +1,45 @@
+---
+title: "Protocol title"
+description: "One sentence shown on the Tutorials page."
+date: 2026-12-01
+categories: [experiment, protocol]
+---
+
+<!-- HOW TO USE: copy this file to tutorials/<short-name>/index.qmd, then edit.
+     No code runs on this page, so it needs no Python. -->
+
+## Overview
+
+What this protocol does, and when you would use it. Approximate time: __ h.
+
+## Materials
+
+| Item | Details / supplier | Amount |
+|------|--------------------|--------|
+|      |                    |        |
+
+## Safety
+
+::: {.callout-warning}
+List hazards and the PPE needed.
+:::
+
+## Procedure
+
+1. Step one.
+2. Step two.
+3. Step three.
+
+## Expected results
+
+What a successful run looks like (add a gel image or plot in this folder and link it).
+
+## Troubleshooting
+
+| Problem | Likely cause | Fix |
+|---------|--------------|-----|
+|         |              |     |
+
+## Notes
+
+Anything you learned the hard way.

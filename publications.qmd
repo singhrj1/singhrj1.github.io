@@ -1,0 +1,21 @@
+---
+title: "Publications"
+bibliography: references.bib
+nocite: |
+  @*
+---
+
+Full list also on [Google Scholar](https://scholar.google.com/citations?user=YOUR_ID).
+
+## Papers
+
+<!-- This list is generated automatically from references.bib.
+     To add a paper: paste its BibTeX entry into references.bib and re-render. -->
+
+::: {#refs}
+:::
+
+## Posters & talks
+
+- **Your Name**, Coauthor A, Supervisor B. *Poster title.* Conference name, City, 2026.
+- **Your Name**. *Talk title.* Departmental seminar, MBU, IISc, 2025.

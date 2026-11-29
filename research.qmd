@@ -1,0 +1,27 @@
+---
+title: "Research"
+---
+
+A short overview of the questions I work on. Keep each project to a few sentences
+and one figure — link to papers or tutorials for the details.
+
+## [Project 1 title]
+
+[What question are you asking? Why does it matter? What approach are you taking —
+simulations, experiments, or both?]
+
+<!-- Add a figure like this (put the image in the images/ folder):
+![Caption describing the figure.](images/project1.png){width=80%}
+-->
+
+**Related:** [paper](publications.qmd) · [tutorial](tutorials.qmd)
+
+## [Project 2 title]
+
+[Same structure as above.]
+
+::: {.callout-note}
+## Work in progress
+Results shown here are from ongoing work. Check with your PI before posting
+unpublished data.
+:::

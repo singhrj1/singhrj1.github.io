@@ -1,0 +1,31 @@
+---
+title: "CV"
+---
+
+[Download full CV (PDF)](files/cv.pdf){.btn .btn-outline-primary}
+
+## Education
+
+**PhD**, Molecular Biophysics Unit, Indian Institute of Science, Bengaluru · 20XX–present\
+Supervisor: [Name]
+
+**MSc / BTech**, [University] · 20XX–20XX
+
+## Research experience
+
+**[Position / project]**, [Lab, Institute] · 20XX–20XX\
+[One line on what you did.]
+
+## Skills
+
+- **Simulations:** [e.g., GROMACS, AMBER, NAMD], [analysis tools]
+- **Experimental:** [techniques you use]
+- **Programming:** [Python, Bash, R, …]
+
+## Awards & fellowships
+
+- [Fellowship name], [Year]
+
+## Teaching
+
+- Teaching assistant, [Course code and name], [Semester, Year]

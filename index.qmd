@@ -1,0 +1,46 @@
+---
+title: "Your Name"
+subtitle: "Research Scholar · Molecular Biophysics Unit, IISc Bengaluru"
+image: images/profile.png
+about:
+  template: trestles
+  image-shape: round
+  image-width: 14em
+  links:
+    - icon: envelope
+      text: Email
+      href: mailto:you@iisc.ac.in
+    - icon: mortarboard
+      text: Google Scholar
+      href: https://scholar.google.com/citations?user=YOUR_ID
+    - icon: person-badge
+      text: ORCID
+      href: https://orcid.org/0000-0000-0000-0000
+    - icon: github
+      text: GitHub
+      href: https://github.com/singhrj1
+---
+
+I am a research scholar at the Molecular Biophysics Unit, IISc Bengaluru, working on
+[one or two sentences about your research question]. I combine
+[simulations / experiments / both] to understand [the big-picture problem].
+
+On this site you'll find my [publications](publications.qmd), a summary of my
+[research](research.qmd), and [tutorials](tutorials.qmd) on the methods I use.
+
+## Interests
+
+- [Interest 1]
+- [Interest 2]
+- [Interest 3]
+
+## Education
+
+**PhD**, Molecular Biophysics Unit, Indian Institute of Science, Bengaluru · 20XX–present
+
+**MSc / BTech**, [University] · 20XX–20XX
+
+## News
+
+- **Nov 2026** — Launched this website.
+- **[Month Year]** — [Paper accepted / poster at a conference / new preprint].

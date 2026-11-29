@@ -1,0 +1,163 @@
+[
+  {
+    "objectID": "tutorials/rmsd-analysis/index.html",
+    "href": "tutorials/rmsd-analysis/index.html",
+    "title": "Plotting RMSD from an MD simulation",
+    "section": "",
+    "text": "TipWhat you’ll learn\n\n\n\n\nWhat RMSD measures and how to read an RMSD plot\nHow to compute RMSD from a trajectory with MDAnalysis\nHow to plot it with a running average"
+  },
+  {
+    "objectID": "tutorials/rmsd-analysis/index.html#what-is-rmsd",
+    "href": "tutorials/rmsd-analysis/index.html#what-is-rmsd",
+    "title": "Plotting RMSD from an MD simulation",
+    "section": "What is RMSD?",
+    "text": "What is RMSD?\nRMSD (root-mean-square deviation) tells you how far a structure has moved, on average, from a reference structure — usually the first frame of the simulation:\n\\[\n\\mathrm{RMSD}(t) = \\sqrt{\\frac{1}{N}\\sum_{i=1}^{N} \\left\\lVert \\mathbf{r}_i(t) - \\mathbf{r}_i^{\\text{ref}} \\right\\rVert^2}\n\\]\nIn words: for each of the \\(N\\) atoms, take the distance between where it is at time \\(t\\) and where it was in the reference; square those distances, average them, and take the square root. A low, flat RMSD means the structure is stable."
+  },
+  {
+    "objectID": "tutorials/rmsd-analysis/index.html#step-1-compute-rmsd-run-once-on-your-workstation",
+    "href": "tutorials/rmsd-analysis/index.html#step-1-compute-rmsd-run-once-on-your-workstation",
+    "title": "Plotting RMSD from an MD simulation",
+    "section": "Step 1 — Compute RMSD (run once, on your workstation)",
+    "text": "Step 1 — Compute RMSD (run once, on your workstation)\nThis step reads the full trajectory, so it is not run when the website is built. eval: false shows the code on the page without executing it.\n\nimport MDAnalysis as mda\nfrom MDAnalysis.analysis import rms\nimport pandas as pd\n\nu = mda.Universe(\"complex.pdb\", \"production.xtc\")\n\n# Protein backbone + RNA backbone, fitted to the first frame\nR = rms.RMSD(u, u, select=\"backbone or nucleicbackbone\", ref_frame=0)\nR.run()\n\n# R.results.rmsd has three columns: frame, time (ps), RMSD (Å)\ndf = pd.DataFrame(R.results.rmsd, columns=[\"frame\", \"time_ps\", \"rmsd_A\"])\ndf.to_csv(\"data/rmsd.csv\", index=False)"
+  },
+  {
+    "objectID": "tutorials/rmsd-analysis/index.html#step-2-plot-it-runs-when-the-site-is-built",
+    "href": "tutorials/rmsd-analysis/index.html#step-2-plot-it-runs-when-the-site-is-built",
+    "title": "Plotting RMSD from an MD simulation",
+    "section": "Step 2 — Plot it (runs when the site is built)",
+    "text": "Step 2 — Plot it (runs when the site is built)\nThis step only reads the small CSV, so it runs quickly every time the page is rendered.\n\nimport pandas as pd\nimport matplotlib.pyplot as plt\n\ndf = pd.read_csv(\"data/rmsd.csv\")\ndf[\"time_ns\"] = df[\"time_ps\"] / 1000\n\nfig, ax = plt.subplots(figsize=(7, 3.5))\nax.plot(df[\"time_ns\"], df[\"rmsd_A\"], lw=0.8, alpha=0.4, label=\"per frame\")\nax.plot(df[\"time_ns\"], df[\"rmsd_A\"].rolling(50, center=True).mean(),\n        lw=2, label=\"running mean\")\nax.set_xlabel(\"Time (ns)\")\nax.set_ylabel(\"RMSD (Å)\")\nax.legend(frameon=False)\nax.spines[[\"top\", \"right\"]].set_visible(False)\nplt.tight_layout()\nplt.show()\n\n\n\n\n\n\n\nFigure 1: Backbone RMSD over the simulation (example data). The thick line is a 50-frame running mean."
+  },
+  {
+    "objectID": "tutorials/rmsd-analysis/index.html#step-3-read-the-plot",
+    "href": "tutorials/rmsd-analysis/index.html#step-3-read-the-plot",
+    "title": "Plotting RMSD from an MD simulation",
+    "section": "Step 3 — Read the plot",
+    "text": "Step 3 — Read the plot\nIn Figure 1, RMSD rises over the first ~20 ns as the structure relaxes away from the starting model, then levels off. That plateau is the usual sign that the system has equilibrated, so analyses are normally done on the plateau region only:\n\neq = df[df[\"time_ns\"] &gt; 50]\nprint(f\"Mean RMSD after 50 ns: {eq['rmsd_A'].mean():.2f} ± {eq['rmsd_A'].std():.2f} Å\")\n\nMean RMSD after 50 ns: 2.41 ± 0.11 Å\n\n\n\n\n\n\n\n\nWarningCommon pitfalls\n\n\n\n\nForgot to fit: without superposition, RMSD includes overall tumbling and keeps rising.\nPeriodic boundary artefacts: sudden jumps usually mean molecules crossed the box edge. Re-image the trajectory (e.g., gmx trjconv -pbc mol -center) before analysis.\nWrong selection: flexible tails and loops can dominate RMSD — consider fitting on the stable core only."
+  },
+  {
+    "objectID": "tutorials/rmsd-analysis/index.html#next-steps",
+    "href": "tutorials/rmsd-analysis/index.html#next-steps",
+    "title": "Plotting RMSD from an MD simulation",
+    "section": "Next steps",
+    "text": "Next steps\n\nRMSF per residue — which parts of the structure move most\nContact analysis at the protein–RNA interface"
+  },
+  {
+    "objectID": "tutorials.html",
+    "href": "tutorials.html",
+    "title": "Tutorials",
+    "section": "",
+    "text": "Plotting RMSD from an MD simulation\n\n\n\nsimulation\n\nmolecular dynamics\n\npython\n\n\n\n\nTurn a trajectory into a clean RMSD plot — and the pattern every simulation tutorial on this site follows.\n\n\n\n\n\n\nNov 29, 2026\n\n\nYour Name\n\n\n\n\n\nNo matching items"
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Your Name",
+    "section": "",
+    "text": "I am a research scholar at the Molecular Biophysics Unit, IISc Bengaluru, working on [one or two sentences about your research question]. I combine [simulations / experiments / both] to understand [the big-picture problem].\nOn this site you’ll find my publications, a summary of my research, and tutorials on the methods I use."
+  },
+  {
+    "objectID": "index.html#interests",
+    "href": "index.html#interests",
+    "title": "Your Name",
+    "section": "Interests",
+    "text": "Interests\n\n[Interest 1]\n[Interest 2]\n[Interest 3]"
+  },
+  {
+    "objectID": "index.html#education",
+    "href": "index.html#education",
+    "title": "Your Name",
+    "section": "Education",
+    "text": "Education\nPhD, Molecular Biophysics Unit, Indian Institute of Science, Bengaluru · 20XX–present\nMSc / BTech, [University] · 20XX–20XX"
+  },
+  {
+    "objectID": "index.html#news",
+    "href": "index.html#news",
+    "title": "Your Name",
+    "section": "News",
+    "text": "News\n\nNov 2026 — Launched this website.\n[Month Year] — [Paper accepted / poster at a conference / new preprint]."
+  },
+  {
+    "objectID": "research.html",
+    "href": "research.html",
+    "title": "Research",
+    "section": "",
+    "text": "A short overview of the questions I work on. Keep each project to a few sentences and one figure — link to papers or tutorials for the details."
+  },
+  {
+    "objectID": "research.html#project-1-title",
+    "href": "research.html#project-1-title",
+    "title": "Research",
+    "section": "[Project 1 title]",
+    "text": "[Project 1 title]\n[What question are you asking? Why does it matter? What approach are you taking — simulations, experiments, or both?]\n\nRelated: paper · tutorial"
+  },
+  {
+    "objectID": "research.html#project-2-title",
+    "href": "research.html#project-2-title",
+    "title": "Research",
+    "section": "[Project 2 title]",
+    "text": "[Project 2 title]\n[Same structure as above.]\n\n\n\n\n\n\nNoteWork in progress\n\n\n\nResults shown here are from ongoing work. Check with your PI before posting unpublished data."
+  },
+  {
+    "objectID": "publications.html",
+    "href": "publications.html",
+    "title": "Publications",
+    "section": "",
+    "text": "Full list also on Google Scholar."
+  },
+  {
+    "objectID": "publications.html#papers",
+    "href": "publications.html#papers",
+    "title": "Publications",
+    "section": "Papers",
+    "text": "Papers\n\n\n\nCoauthor, Gamma, Your Name, and Beta Supervisor. 2025. “Example Title of a Preprint.” bioRxiv.\n\n\nName, Your, Alpha Coauthor, and Beta Supervisor. 2026. “Example Title of Your First Paper.” Journal of Examples 12: 1–10."
+  },
+  {
+    "objectID": "publications.html#posters-talks",
+    "href": "publications.html#posters-talks",
+    "title": "Publications",
+    "section": "Posters & talks",
+    "text": "Posters & talks\n\nYour Name, Coauthor A, Supervisor B. Poster title. Conference name, City, 2026.\nYour Name. Talk title. Departmental seminar, MBU, IISc, 2025."
+  },
+  {
+    "objectID": "cv.html",
+    "href": "cv.html",
+    "title": "CV",
+    "section": "",
+    "text": "Download full CV (PDF)"
+  },
+  {
+    "objectID": "cv.html#education",
+    "href": "cv.html#education",
+    "title": "CV",
+    "section": "Education",
+    "text": "Education\nPhD, Molecular Biophysics Unit, Indian Institute of Science, Bengaluru · 20XX–present\nSupervisor: [Name]\nMSc / BTech, [University] · 20XX–20XX"
+  },
+  {
+    "objectID": "cv.html#research-experience",
+    "href": "cv.html#research-experience",
+    "title": "CV",
+    "section": "Research experience",
+    "text": "Research experience\n[Position / project], [Lab, Institute] · 20XX–20XX\n[One line on what you did.]"
+  },
+  {
+    "objectID": "cv.html#skills",
+    "href": "cv.html#skills",
+    "title": "CV",
+    "section": "Skills",
+    "text": "Skills\n\nSimulations: [e.g., GROMACS, AMBER, NAMD], [analysis tools]\nExperimental: [techniques you use]\nProgramming: [Python, Bash, R, …]"
+  },
+  {
+    "objectID": "cv.html#awards-fellowships",
+    "href": "cv.html#awards-fellowships",
+    "title": "CV",
+    "section": "Awards & fellowships",
+    "text": "Awards & fellowships\n\n[Fellowship name], [Year]"
+  },
+  {
+    "objectID": "cv.html#teaching",
+    "href": "cv.html#teaching",
+    "title": "CV",
+    "section": "Teaching",
+    "text": "Teaching\n\nTeaching assistant, [Course code and name], [Semester, Year]"
+  }
+]

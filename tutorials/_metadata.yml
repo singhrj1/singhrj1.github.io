@@ -1,0 +1,7 @@
+# Settings shared by every page inside tutorials/
+author: "Your Name"
+title-block-banner: true
+format:
+  html:
+    toc: true
+    code-overflow: wrap
