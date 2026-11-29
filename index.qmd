@@ -9,7 +9,7 @@ about:
   links:
     - icon: envelope
       text: Email
-      href: mailto:you@iisc.ac.in
+      href: mailto:your-email@iith.ac.in
     - icon: mortarboard
       text: Google Scholar
       href: https://scholar.google.com/citations?user=YOUR_ID
