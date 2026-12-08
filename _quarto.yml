@@ -34,7 +34,7 @@ website:
 format:
   html:
     theme:
-      light: flatly
+      light: cosmo
       dark: darkly
     css: styles.css
     code-copy: true
