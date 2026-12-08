@@ -1,4 +1,255 @@
-/* Small style tweaks — safe to edit or delete */
+/* =========================================================
+   styles.css: extra styling for the website
+   Colours for fonts/size/navbar stay in custom.scss.
+   ========================================================= */
+
+/* ---------- Colours used below (change these freely) ---------- */
+/* A calm, professional palette: navy, steel blue, teal, charcoal */
+:root {
+  --accent: #1f4e79;        /* main colour, matches $primary */
+  --accent-2: #2c6e91;      /* second colour for the heading bar */
+  --btn-email: #1f4e79;     /* navy */
+  --btn-scholar: #2c6e91;   /* steel blue */
+  --btn-orcid: #2b6f64;     /* muted teal */
+  --btn-github: #2f3640;    /* charcoal */
+  --btn-linkedin: #3d5a80;  /* slate blue */
+  --btn-other: #1f4e79;     /* any other link */
+  --heading: #1f4e79;       /* colour of page headings */
+  --header-1: #102a43;      /* header gradient: left (deep navy) */
+  --header-2: #1f4e79;      /* header gradient: middle (navy) */
+  --header-3: #2c6e91;      /* header gradient: right (steel blue) */
+}
+
+/* Dark mode versions */
+body.quarto-dark {
+  --heading: #cfe3f5;
+}
+
+/* ---------- Profile links as coloured buttons ---------- */
+.about-entity .about-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 1rem;
+}
+
+.about-entity .about-links a.about-link {
+  --btn: var(--btn-other);
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.5rem 1.05rem;
+  border: none;
+  border-radius: 999px;
+  background: var(--btn);
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-decoration: none;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+}
+
+.about-entity .about-links a.about-link i,
+.about-entity .about-links a.about-link .about-link-text {
+  color: #ffffff;
+}
+
+.about-entity .about-links a.about-link i {
+  font-size: 1.1rem;
+}
+
+/* The "pop": lift, grow slightly and glow on hover or keyboard focus */
+.about-entity .about-links a.about-link:hover,
+.about-entity .about-links a.about-link:focus-visible {
+  color: #ffffff;
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.25);
+  filter: brightness(1.08);
+}
+
+/* One colour per kind of link (matched by where it points) */
+.about-entity .about-links a.about-link[href^="mailto:"]      { --btn: var(--btn-email); }
+.about-entity .about-links a.about-link[href*="scholar.google"] { --btn: var(--btn-scholar); }
+.about-entity .about-links a.about-link[href*="orcid.org"]    { --btn: var(--btn-orcid); }
+.about-entity .about-links a.about-link[href*="github.com"]   { --btn: var(--btn-github); }
+.about-entity .about-links a.about-link[href*="linkedin.com"] { --btn: var(--btn-linkedin); }
+
+/* Friendly pop-up tooltip above each button */
+.about-entity .about-links a.about-link::after {
+  content: var(--tip, "Open");
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 10px);
+  transform: translateX(-50%) translateY(4px);
+  padding: 0.3rem 0.65rem;
+  border-radius: 6px;
+  background: #1f2328;
+  color: #ffffff;
+  font-size: 0.78rem;
+  font-weight: 500;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+  z-index: 10;
+}
+
+.about-entity .about-links a.about-link:hover::after,
+.about-entity .about-links a.about-link:focus-visible::after {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* Tooltip words (change the text inside the quotes) */
+.about-entity .about-links a.about-link[href^="mailto:"]        { --tip: "Say hello by email"; }
+.about-entity .about-links a.about-link[href*="scholar.google"] { --tip: "See my publications"; }
+.about-entity .about-links a.about-link[href*="orcid.org"]      { --tip: "My researcher ID"; }
+.about-entity .about-links a.about-link[href*="github.com"]     { --tip: "See my code"; }
+.about-entity .about-links a.about-link[href*="linkedin.com"]   { --tip: "Connect with me"; }
+
+/* ---------- Profile photo: coloured ring and soft shadow ---------- */
+.about-entity .about-image {
+  border: 4px solid #ffffff;
+  box-shadow: 0 0 0 4px var(--accent), 0 12px 28px rgba(0, 0, 0, 0.18);
+}
+
+/* ---------- Headings that pop ---------- */
+main h1,
+main h2,
+main h3 {
+  color: var(--heading);
+}
+
+/* Big section headings: a bar that grows on hover */
+main h2 {
+  border-bottom: none;
+  padding-bottom: 0.35rem;
+  position: relative;
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+main h2::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 3rem;
+  height: 4px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  transition: width 0.35s ease;
+}
+
+main h2:hover {
+  transform: translateX(4px);
+}
+
+main h2:hover::after {
+  width: 7rem;
+}
+
+/* Smaller headings: a side bar that thickens on hover */
+main h3:not(.listing-title) {
+  border-left: 4px solid var(--accent-2);
+  padding-left: 0.6rem;
+  transition: transform 0.2s ease, border-color 0.2s ease,
+    border-left-width 0.2s ease;
+}
+
+main h3:not(.listing-title):hover {
+  transform: translateX(4px);
+  border-left-color: var(--accent);
+  border-left-width: 7px;
+}
+
+/* Page titles and your name: a gentle lift on hover */
+main h1.title,
+.about-entity .title {
+  transition: transform 0.2s ease, text-shadow 0.2s ease;
+}
+
+main h1.title:hover,
+.about-entity .title:hover {
+  transform: translateY(-2px);
+  text-shadow: 0 6px 16px rgba(31, 78, 121, 0.25);
+}
+
+/* Coloured bullets, and bold words in lists (like News dates) */
+main ul li::marker {
+  color: var(--accent);
+}
+
+main li strong {
+  color: var(--accent);
+}
+
+body.quarto-dark main li strong {
+  color: #9cc3e6;
+}
+
+/* ---------- Header: deep navy to steel blue gradient ---------- */
+.navbar {
+  background-image: linear-gradient(90deg, var(--header-1) 0%,
+    var(--header-2) 55%, var(--header-3) 100%);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.18);
+}
+
+/* Same gradient on page title banners (e.g. Tutorials) */
+.quarto-title-banner {
+  background-image: linear-gradient(90deg, var(--header-1) 0%,
+    var(--header-2) 55%, var(--header-3) 100%);
+}
+
+.quarto-title-banner h1,
+.quarto-title-banner .title,
+.quarto-title-banner .subtitle,
+.quarto-title-banner .description {
+  color: #ffffff;
+}
+
+/* Your name at the top left: grows a little on hover */
+.navbar .navbar-brand {
+  transition: transform 0.2s ease;
+}
+
+.navbar .navbar-brand:hover {
+  transform: scale(1.04);
+}
+
+/* ---------- Top menu: Home, Research, Publications, ... ---------- */
+
+.navbar .navbar-nav .nav-link {
+  border-radius: 999px;
+  padding: 0.4rem 0.95rem;
+  margin: 0 0.15rem;
+  transition: background-color 0.18s ease, color 0.18s ease,
+    transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+/* The pop: lift with a soft highlight on hover */
+.navbar .navbar-nav .nav-link:hover,
+.navbar .navbar-nav .nav-link:focus-visible {
+  background-color: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.22);
+}
+
+/* The page you are on: a white pill with navy text */
+.navbar .navbar-nav .nav-link.active,
+.navbar .navbar-nav .nav-link.active:hover {
+  background-color: #ffffff;
+  color: var(--accent);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.18);
+}
+
+.navbar .navbar-nav .nav-link.active .menu-text {
+  color: var(--accent);
+}
+
+/* ---------- Small touches ---------- */
 
 .navbar-brand {
   font-weight: 600;
@@ -9,7 +260,14 @@ figure figcaption,
   font-size: 0.9rem;
 }
 
-/* Slightly roomier tutorial listing */
 .quarto-listing-default .quarto-post {
   padding-bottom: 1.25rem;
+}
+
+/* On phones: let the buttons share the width evenly */
+@media (max-width: 576px) {
+  .about-entity .about-links a.about-link {
+    flex: 1 1 45%;
+    justify-content: center;
+  }
 }
