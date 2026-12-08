@@ -9,13 +9,13 @@ about:
   links:
     - icon: envelope
       text: Email
-      href: mailto:your-email@iith.ac.in
+      href: mailto:rjpratibha1@gmail.com
     - icon: mortarboard
       text: Google Scholar
-      href: https://scholar.google.com/citations?user=YOUR_ID
+      href: https://scholar.google.com/citations?user=-A2rubwAAAAJ
     - icon: person-badge
       text: ORCID
-      href: https://orcid.org/0000-0000-0000-0000
+      href: https://orcid.org/0009-0009-6260-6570
     - icon: github
       text: GitHub
       href: https://github.com/singhrj1

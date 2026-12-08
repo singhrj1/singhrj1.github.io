@@ -5,7 +5,7 @@ nocite: |
   @*
 ---
 
-Full list also on [Google Scholar](https://scholar.google.com/citations?user=YOUR_ID).
+Full list also on [Google Scholar](https://scholar.google.com/citations?user=-A2rubwAAAAJ).
 
 ## Papers
 
