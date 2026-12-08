@@ -26,7 +26,7 @@ website:
         href: https://github.com/singhrj1
         aria-label: GitHub
       - icon: envelope
-        href: mailto:your-email@iith.ac.in
+        href: mailto:rjpratibha1@gmail.com
         aria-label: Email
   page-footer:
     center: "© 2026 Pratibha Singh · Built with [Quarto](https://quarto.org)"
@@ -34,8 +34,8 @@ website:
 format:
   html:
     theme:
-      light: cosmo
-      dark: darkly
+      light: [flatly, custom.scss]
+      dark: [darkly, custom.scss]
     css: styles.css
     code-copy: true
     highlight-style: github

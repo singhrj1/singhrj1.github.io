@@ -1,0 +1,17 @@
+Line	Controls	Example change
+@import url(...)	which Google Fonts get downloaded	add a new font's name here when you switch fonts
+$font-family-sans-serif	body text font	"Lato"
+$headings-font-family	headings font	"Merriweather"
+$font-size-root	size of all text	16px is smaller, 18px is bigger
+$primary	links and buttons	#00796b (teal)
+$navbar-bg	top bar background	#7b1e3a (maroon)
+$navbar-fg	top bar text	#ffffff (white)
+$footer-bg	bottom bar background	#f5f5f5 (light grey)
+
+TO EDIT ANY FONT OR SIZE I HAVE TO EDIT SCSS FILE.
+THEN USE :
+
+quarto render
+git add .
+git commit -m "Change fonts and colours"
+git push
