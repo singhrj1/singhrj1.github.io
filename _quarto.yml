@@ -10,6 +10,7 @@ website:
   site-url: "https://singhrj1.github.io"
   open-graph: true
   navbar:
+    title: "About"         # text at the top left of every page
     left:
       - href: index.qmd
         text: Home
